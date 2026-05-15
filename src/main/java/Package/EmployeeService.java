@@ -35,7 +35,7 @@ public class EmployeeService {
     public Employee getEmployeeById(int id) {
         Employee emp = dao.getById(id);
         if (emp == null) {
-            System.out.println("❌ No employee found with ID: " + id);
+            System.out.println("No employee found with ID: " + id);
         }
         return emp;
     }
@@ -44,7 +44,7 @@ public class EmployeeService {
     public List<Employee> getEmployeesByRole(String role) {
         List<Employee> list = dao.getByRole(role);
         if (list.isEmpty()) {
-            System.out.println("❌ No employees found with role: " + role);
+            System.out.println("No employees found with role: " + role);
         }
         return list;
     }
@@ -57,7 +57,7 @@ public class EmployeeService {
     public List<Employee> getEmployeesBySalaryRange(double min, double max) {
        
         if (min > max) {
-            System.out.println("❌ Error: Min salary cannot be greater than Max!");
+            System.out.println("Error: Min salary cannot be greater than Max!");
             return List.of();
         }
         return dao.getBySalaryRange(min, max);
