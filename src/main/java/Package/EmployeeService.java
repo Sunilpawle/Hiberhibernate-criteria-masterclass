@@ -15,15 +15,15 @@ public class EmployeeService {
     public String saveEmployee(String name, String role, double salary) {
        
         if (salary <= 0) {
-            return "❌ Error: Salary must be greater than 0!";
+            return " Error: Salary must be greater than 0!";
         }
         
         if (name == null || name.trim().isEmpty()) {
-            return "❌ Error: Name cannot be empty!";
+            return " Error: Name cannot be empty!";
         }
         Employee emp = new Employee(name, role, salary);
         dao.save(emp);
-        return "✅ Employee saved: " + name;
+        return " Employee saved: " + name;
     }
 
     
@@ -100,24 +100,24 @@ public class EmployeeService {
     
     public String updateSalary(int id, double newSalary) {
         if (newSalary <= 0) {
-            return "❌ Invalid salary!";
+            return " Invalid salary!";
         }
         Employee emp = dao.getById(id);
         if (emp == null) {
-            return "❌ Employee not found with ID: " + id;
+            return " Employee not found with ID: " + id;
         }
         emp.setSalary(newSalary);
         dao.update(emp);
-        return "✅ Salary updated for: " + emp.getName();
+        return " Salary updated for: " + emp.getName();
     }
 
     
     public String deleteEmployee(int id) {
         Employee emp = dao.getById(id);
         if (emp == null) {
-            return "❌ Employee not found with ID: " + id;
+            return " Employee not found with ID: " + id;
         }
         dao.delete(id);
-        return "✅ Employee deleted: " + emp.getName();
+        return " Employee deleted: " + emp.getName();
     }
 }
